@@ -79,11 +79,11 @@ jobs:
               curl -sSfL https://github.com/goreleaser/nfpm/releases/download/v2.41.1/nfpm_2.41.1_$(dpkg --print-architecture).deb -o /tmp/nfpm.deb
               dpkg -i /tmp/nfpm.deb
               # Ship the interpreter too (see packaging/deb/nfpm.yaml): a venv on the
-              # image's /usr/local python would point at a path no host has.
+              # image /usr/local python would point at a path no host has.
               pip install -q uv
               export UV_PYTHON_INSTALL_DIR=/opt/pineda-web/python
               uv python install 3.12
-              # The real interpreter dir, not uv's cpython-3.12-… alias: nfpm
+              # The real interpreter dir, not the cpython-3.12-… alias uv makes: nfpm
               # drops directory symlinks, which would leave the venv dangling.
               py=$(echo /opt/pineda-web/python/cpython-3.12.*-linux-*/bin/python3.12)
               "$py" -m venv /opt/pineda-web/venv
