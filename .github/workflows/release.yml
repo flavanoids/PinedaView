@@ -133,5 +133,9 @@ jobs:
       - name: Attach artifacts to the GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: artifacts/**/*
+          files: |
+            artifacts/**/*.deb
+            artifacts/**/*.rpm
+            artifacts/**/*.whl
+            artifacts/**/*.tar.gz
           generate_release_notes: true
