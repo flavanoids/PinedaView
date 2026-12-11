@@ -96,7 +96,7 @@ jobs:
         if: matrix.arch == 'amd64'
         run: |
           docker run --rm -v "$PWD/dist:/d" debian:12 bash -euo pipefail -c '
-            apt-get update -qq && apt-get install -y -qq python3 systemd
+            apt-get update -qq && apt-get install -y -qq python3 systemd curl
             dpkg -i /d/*.deb || apt-get install -f -y
             PINEDA_STATE_DIR=/tmp/s PINEDA_API__DB_PATH=/tmp/s/p.db \
               /usr/bin/pineda-web serve & pid=$!
