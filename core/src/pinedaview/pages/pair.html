@@ -1,0 +1,68 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" id="theme-color" />
+<meta name="robots" content="noindex" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<title>Connect to the screen</title>
+<script>
+  // The menu's own light/dark choice, so the two pages agree.
+  (function () {
+    var m = 'dark';
+    try {
+      m = localStorage.getItem('pineda_menu_dark_mode') || m;
+    } catch (e) {}
+    var c = document.cookie.match(/(?:^|; )pineda_menu_dark_mode=([^;]*)/);
+    if (c) m = decodeURIComponent(c[1]);
+    var light = m === 'light' ||
+      (m === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+    document.documentElement.className = light ? 'light' : '';
+  })();
+</script>
+<style data-inline="pair.css"></style>
+</head>
+<body>
+<main>
+  <section class="step" id="enter">
+    <p class="note" id="old" hidden>
+      That code is out of date. The one on the screen changes every day.</p>
+    <h1 tabindex="-1">Connect <span class="this">this phone</span> to the screen</h1>
+    <p class="lede">To keep the house private, the screen only opens on phones and
+      computers that have been connected to it. It takes a few seconds, and only once.</p>
+    <ol class="how">
+      <li>Ask Antigua to <b>&ldquo;show the pairing code.&rdquo;</b></li>
+      <li>Type the six numbers from the bottom of the screen. Antigua reads them out too.</li>
+    </ol>
+    <div class="code" id="code">
+      <span class="cell" aria-hidden="true"></span>
+      <span class="cell" aria-hidden="true"></span>
+      <span class="cell" aria-hidden="true"></span>
+      <span class="gap" aria-hidden="true"></span>
+      <span class="cell" aria-hidden="true"></span>
+      <span class="cell" aria-hidden="true"></span>
+      <span class="cell" aria-hidden="true"></span>
+      <input id="digits" type="text" inputmode="numeric" pattern="[0-9]*"
+        autocomplete="one-time-code" maxlength="6" aria-label="Pairing code"
+        aria-describedby="enter-msg" />
+    </div>
+    <p class="msg" id="enter-msg" role="status" aria-live="polite"></p>
+    <p class="aside">Standing by the screen? You can also scan the code in the
+      corner of the photos with your camera.</p>
+  </section>
+
+  <section class="step" id="joined" hidden>
+    <div class="done" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </div>
+    <h1 tabindex="-1">Connected</h1>
+    <p class="lede" id="joined-msg">Opening the menu…</p>
+  </section>
+</main>
+
+<script data-inline="pair.js"></script>
+</body>
+</html>

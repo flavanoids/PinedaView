@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Reference unit for PinedaView updates: INSTALLS what's on GitHub.
+# Runs pre-flight safety gates, compiles assets, restarts the server, and
+# auto-rolls back if verification fails. It also raises the venv's
+# dependencies to at least core/uv.lock with uv (never lowers them; rembg's
+# `depth` extra only where rembg is installed) and restores the previous set on
+# rollback. Needs uv on PATH, /usr/local/bin or /root/.local/bin.
+# After the first install below it keeps /usr/local/bin/pineda-update equal to
+# the repo's scripts/ops/pineda-update.sh itself (each install run; atomic rename). Started nightly by
+# pineda-update.timer and by Install in Settings. The frequent, harmless
+# "is there anything new?" run is pineda-update-check.service.
+#
+# Install:
+#   sudo install -m 755 scripts/ops/pineda-update.sh /usr/local/bin/pineda-update
+#   sudo install -m 644 packaging/server/pineda-update.service /etc/systemd/system/
+#   sudo install -m 644 packaging/server/pineda-update.timer /etc/systemd/system/
+#   sudo install -m 644 packaging/server/pineda-update-check.service /etc/systemd/system/
+#   sudo install -m 644 packaging/server/pineda-update-check.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pineda-update.timer pineda-update-check.timer
+[Unit]
+Description=PinedaView update installer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=-/etc/default/pineda-update
+ExecStart=/usr/local/bin/pineda-update
+TimeoutStartSec=15min
+StandardOutput=journal
+StandardError=journal

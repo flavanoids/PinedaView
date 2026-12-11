@@ -1,0 +1,14 @@
+# Root Prettier covers docs and config. web/ has its own config and ignore file;
+# generated, vendored and lock files are left alone.
+node_modules
+dist
+coverage
+web
+core/src
+core/tests/fixtures
+core/.venv
+packages/protocol/openapi.json
+pnpm-lock.yaml
+# Written by scripts/dev/lint_ratchet.py and suppressions.py
+core/lint-baseline.json
+suppressions-baseline.json

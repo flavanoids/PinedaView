@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0
+# One manifest → .deb and .rpm:  nfpm pkg -f packaging/deb/nfpm.yaml -p deb -t dist/
+#                                nfpm pkg -f packaging/deb/nfpm.yaml -p rpm -t dist/
+#
+# Expects a self-contained virtualenv already built at /opt/pineda-web/venv on
+# a uv-managed CPython in /opt/pineda-web/python (see scripts/dev/build-package.sh).
+# Both ship in the package, so it doesn't depend on the host's python3 version
+# (Debian 12 has 3.11, Fedora 43 has 3.14). ${VERSION} and ${ARCH} come from
+# the env; ARCH uses deb names, which nfpm maps for rpm (amd64 → x86_64).
+name: pineda-web
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: web
+priority: optional
+maintainer: flavanoids <noreply@users.noreply.github.com>
+description: |
+  Self-hosted server that renders the PinedaDisplay dashboard in any browser,
+  turning spare phones and tablets into ambient screens.
+vendor: PinedaView
+homepage: https://github.com/flavanoids/PinedaView
+license: Apache-2.0
+
+depends:
+  - nftables
+
+overrides:
+  rpm:
+    depends:
+      - nftables
+      - polkit
+
+contents:
+  - src: /opt/pineda-web/python
+    dst: /opt/pineda-web/python
+  - src: /opt/pineda-web/venv
+    dst: /opt/pineda-web/venv
+  - src: packaging/deb/pineda-web.wrapper
+    dst: /usr/bin/pineda-web
+    file_info:
+      mode: 0755
+  # Units: /usr/lib on rpm (Fedora's systemd path). The .deb keeps /lib:
+  # moving a file between /lib and /usr/lib in a dpkg upgrade on a merged-/usr
+  # system deletes it (DEP17), and installed .debs already use /lib.
+  - src: packaging/server/pineda-web.service
+    dst: /lib/systemd/system/pineda-web.service
+    packager: deb
+  - src: packaging/server/pineda-web.service
+    dst: /usr/lib/systemd/system/pineda-web.service
+    packager: rpm
+  - src: packaging/server/pineda-web-hardening.conf
+    dst: /lib/systemd/system/pineda-web.service.d/30-hardening.conf
+    packager: deb
+  - src: packaging/server/pineda-web-hardening.conf
+    dst: /usr/lib/systemd/system/pineda-web.service.d/30-hardening.conf
+    packager: rpm
+  - src: packaging/server/pineda-restart.rules
+    dst: /opt/pineda-web/pineda-restart.rules
+  - src: packaging/server/pineda-web-guard.service
+    dst: /lib/systemd/system/pineda-web-guard.service
+    packager: deb
+  - src: packaging/server/pineda-web-guard.service
+    dst: /usr/lib/systemd/system/pineda-web-guard.service
+    packager: rpm
+  - src: packaging/server/pineda-web-guard.nft
+    dst: /etc/pineda-web/guard.nft
+    type: config|noreplace
+  - src: packaging/server/cloudflared-pineda-web-guard.conf
+    dst: /etc/systemd/system/cloudflared.service.d/pineda-web-guard.conf
+    type: config|noreplace
+  - src: core/config.example.toml
+    dst: /etc/pineda-web/config.toml
+    type: config|noreplace
+  - dst: /var/lib/pineda-web
+    type: dir
+    file_info:
+      mode: 0750
+
+scripts:
+  postinstall: packaging/deb/postinstall.sh
+  preremove: packaging/deb/preremove.sh
+  postremove: packaging/deb/postremove.sh

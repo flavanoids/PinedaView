@@ -1,0 +1,39 @@
+{
+  "name": "pineda-web-workspace",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "overrides": {
+      "js-yaml@>=4.0.0 <4.3.2": "^4.3.2",
+      "glob@>=9.0.0 <14.0.6": "^14.0.6",
+      "minimatch@>=7.0.0 <11.0.8": "^11.0.8",
+      "tinypool@<2.1.2": "^2.1.2",
+      "source-map-js@>=1.0.0 <1.2.2": "^1.2.2",
+      "cross-spawn@<7.1.1": "^7.1.1",
+      "ws@>=8.0.0 <8.23.0": "^8.23.0",
+      "fast-uri@<3.1.9": "^3.1.9",
+      "postcss-selector-parser@>=6.0.0 <6.1.5": "^6.1.5",
+      "terser@<5.51.3": "^5.51.3",
+      "serialize-javascript@<7.1.3": "^7.1.3"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --filter @pineda-web/client dev",
+    "lint": "pnpm -r --if-present run lint && pnpm run check:spdx && pnpm run check:shell && pnpm run check:docs",
+    "check": "pnpm run check:spdx && pnpm run check:suppressions && pnpm run check:docs && pnpm run check:shell && pnpm run check:openapi && pnpm run check:api-docs && pnpm -r --if-present run check && pnpm run check:core",
+    "check:core": "cd core && uv run ruff check . && uv run ruff format --check . && uv run python ../scripts/dev/lint_ratchet.py && uv run mypy . && uv run pytest -q",
+    "check:docs": "prettier --check '**/*.{md,yml,yaml,json}' && node scripts/dev/check-links.mjs",
+    "check:openapi": "uv run --project core python scripts/dev/export-openapi.py --check",
+    "check:shell": "shellcheck -S warning scripts/*.sh scripts/*/*.sh packaging/*/*.sh packaging/deb/pineda-web.wrapper",
+    "check:spdx": "node scripts/dev/check-spdx.mjs",
+    "check:api-docs": "node scripts/dev/check-api-docs.mjs",
+    "check:suppressions": "python3 scripts/dev/suppressions.py",
+    "format:docs": "prettier --write '**/*.{md,yml,yaml,json}'"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}

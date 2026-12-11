@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Switches the kiosk's Bluetooth game controllers off when a game comes down
+# (exit, five idle minutes, a camera at the door). See
+# core/src/pinedaview/pad_sleep.py and docs/OPERATIONS.md#games. Install on
+# the kiosk:
+#
+#   sudo install -m 644 packaging/kiosk/pineda-pad-sleep.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pineda-pad-sleep.service
+#
+# The user must be in the bluetooth group. Adjust User/Group and the venv path
+# to match the kiosk's pineda-web install.
+[Unit]
+Description=PinedaView game controller switch-off (game over -> pads off)
+After=network-online.target nginx.service bluetooth.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=flava
+ExecStart=/home/pi/pineda-web/venv/bin/python -m pinedaview.pad_sleep
+Restart=on-failure
+RestartSec=30
+Nice=10
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

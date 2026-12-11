@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Installs updates once a night, while nobody is looking at the screen.
+# The 5-minute check (pineda-update-check.timer) only looks.
+[Unit]
+Description=Nightly PinedaView update install
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

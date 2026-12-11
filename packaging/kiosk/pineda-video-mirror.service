@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copies the music video clips of recently played artists onto the kiosk's
+# own disk, which its nginx (pineda-failover.nginx.conf) serves first. See
+# core/src/pinedaview/video_mirror.py. Install on the kiosk:
+#
+#   sudo install -d -o flava -g flava -m 755 /var/lib/pineda-videos
+#   sudo install -m 644 packaging/kiosk/pineda-video-mirror.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now pineda-video-mirror.service
+#
+# Adjust User/Group and the venv path to match the kiosk's pineda-web install.
+[Unit]
+Description=PinedaView music video mirror (server clips -> kiosk disk)
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=flava
+ExecStart=/home/pi/pineda-web/venv/bin/python -m pinedaview.video_mirror --dir /var/lib/pineda-videos --max-gb 20
+Restart=on-failure
+RestartSec=30
+Nice=10
+IOSchedulingClass=idle
+ProtectSystem=strict
+ReadWritePaths=/var/lib/pineda-videos
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

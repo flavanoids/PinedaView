@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: Apache-2.0
+# Survival voice fallback daemon for the Raspberry Pi kiosk & ReSpeaker Lite.
+# Monitors Antigua's primary and standby instances. When both are
+# down, handles timers, alarms, and time requests completely locally using
+# pre-cached audio clips without network or LLM dependencies.
+#
+# Install on the Pi kiosk device (the kiosk Pi):
+#   sudo install -m 755 packaging/kiosk/pineda-voice-fallback.py /usr/local/bin/pineda-voice-fallback
+#   sudo install -m 644 packaging/kiosk/pineda-voice-fallback.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pineda-voice-fallback
+
+[Unit]
+Description=PinedaView local survival voice fallback (timers, alarms, time)
+After=network.target sound.target pineda-web.service
+Wants=network.target sound.target
+
+[Service]
+Type=simple
+User=pi
+Group=flava
+Environment=PINEDA_CONFIG_FILE=/home/pi/pineda-web/config.toml
+Environment=PINEDA_LOCAL_API=http://127.0.0.1:8090
+Environment=PINEDA_PRIMARY=http://192.168.1.10:9393
+Environment=PINEDA_STANDBY=http://192.168.1.12:9394
+ExecStart=/usr/local/bin/pineda-voice-fallback --daemon
+Restart=always
+RestartSec=5
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target

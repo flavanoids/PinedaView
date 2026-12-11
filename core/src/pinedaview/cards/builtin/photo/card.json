@@ -1,0 +1,16 @@
+{
+  "id": "photo",
+  "name": "Photo frame",
+  "description": "Cycles through uploaded photos.",
+  "author": "pineda-web",
+  "needs": [
+    "photos"
+  ],
+  "slots": {
+    "min": "medium",
+    "ideal": "hero",
+    "max": "hero"
+  },
+  "entry": "photo",
+  "detail": true
+}

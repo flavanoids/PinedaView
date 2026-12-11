@@ -1,0 +1,5 @@
+dist
+coverage
+pnpm-lock.yaml
+# Written by eslint (--suppress-all / --prune-suppressions), not by hand.
+eslint-suppressions.json
