@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  pineda-web:
+    # scripts/install.sh writes PINEDA_IMAGE / PINEDA_PORT to .env beside this
+    # file. For a local build instead of the published image, comment `image`
+    # and uncomment `build: .` (from a checkout).
+    image: ${PINEDA_IMAGE:-ghcr.io/flavanoids/pinedaview:latest}
+    # build: .
+    container_name: pineda-web
+    ports:
+      - "${PINEDA_PORT:-8090}:8090"
+    volumes:
+      - ./data:/data
+      - ./config:/etc/pineda-web
+    restart: unless-stopped

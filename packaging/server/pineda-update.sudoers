@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Allows pineda-web (running as user 'pineda') to invoke the update runner without a password.
+# Install:
+#   sudo install -m 440 packaging/server/pineda-update.sudoers /etc/sudoers.d/pineda-update
+pineda ALL=(ALL) NOPASSWD: /usr/local/bin/pineda-update, /usr/local/bin/pineda-update --check-only

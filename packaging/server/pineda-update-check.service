@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# Looks for a newer commit on GitHub and records it in the update status.
+# Never changes the working tree, so it is safe every few minutes and from
+# Check for updates in Settings. Install steps live in pineda-update.service.
+[Unit]
+Description=PinedaView update check (no install)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=-/etc/default/pineda-update
+ExecStart=/usr/local/bin/pineda-update --check-only
+TimeoutStartSec=2min
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: Apache-2.0
+# Draws the Photo Clock's next few minutes as video, for a kiosk that can't
+# draw it moving. See docs/CLOCK_VIDEO.md; install with
+# scripts/ops/install-clock-render.sh, which fills in the GPU.
+[Unit]
+Description=PinedaView clock video (draws the coming minutes)
+After=network-online.target pineda-web.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/pineda-web/clock-render.env
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/pineda-clock-render/browsers
+ExecStart=/opt/pineda-clock-render/venv/bin/python /opt/pineda-clock-render/app/render.py --server ${SERVER} --layers /opt/pineda-clock-render/layers --out /run/pineda-clock-video --device ${GPU}
+# In memory: 100 MB a minute would wear a disk out. Readable by pineda-web.
+RuntimeDirectory=pineda-clock-video
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+# Everything else on the box comes first.
+Nice=10
+CPUWeight=30
+IOSchedulingClass=idle
+MemoryMax=3G
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+
+[Install]
+WantedBy=multi-user.target

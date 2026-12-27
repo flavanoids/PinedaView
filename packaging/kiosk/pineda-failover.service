@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Kiosk-side primary/standby failover for pineda-web. Install on the kiosk
+# device with nginx — see docs/OPERATIONS.md#standby-server:
+#
+#   sudo install -m 755 packaging/kiosk/pineda-failover.sh /usr/local/bin/
+#   sudo install -m 644 packaging/kiosk/pineda-failover.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pineda-failover
+#
+# Set the two servers below (host:port, LAN IPs — not mDNS).
+[Unit]
+Description=PinedaView kiosk failover (primary/standby pineda-web via nginx)
+After=network-online.target nginx.service
+Wants=network-online.target
+Requires=nginx.service
+
+[Service]
+# Over WireGuard: encrypted, and the servers' [api] trusted_networks let the
+# kiosk skip browser pairing (DECISIONS 0048). Plain LAN addresses would get
+# the pairing page.
+Environment=PINEDA_PRIMARY=10.77.0.1:8090
+Environment=PINEDA_STANDBY=10.77.0.3:8090
+ExecStart=/usr/local/bin/pineda-failover.sh
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,987 @@
+{
+ "src/pinedaview/__init__.py": {
+  "D205": 1
+ },
+ "src/pinedaview/airplay_bridge.py": {
+  "ASYNC240": 1,
+  "D101": 1,
+  "D102": 9,
+  "D103": 2,
+  "D107": 4,
+  "D205": 7,
+  "D209": 7,
+  "FBT001": 4,
+  "PLR0911": 1,
+  "PLR2004": 1,
+  "S108": 2,
+  "TC003": 1
+ },
+ "src/pinedaview/alarms.py": {
+  "ANN401": 4,
+  "D101": 4,
+  "D107": 1,
+  "D205": 2,
+  "D209": 2,
+  "PLR2004": 4
+ },
+ "src/pinedaview/backfill.py": {
+  "BLE001": 1,
+  "DTZ005": 2,
+  "ICN001": 1,
+  "TC003": 1
+ },
+ "src/pinedaview/broadcast.py": {
+  "D101": 1,
+  "D102": 3,
+  "D107": 1,
+  "TC003": 1
+ },
+ "src/pinedaview/caldav_client.py": {
+  "D101": 1,
+  "D205": 6,
+  "D209": 5,
+  "EM101": 3,
+  "EM102": 6,
+  "PLR0913": 1,
+  "PLR2004": 3,
+  "S314": 2,
+  "TC003": 1,
+  "TRY003": 9
+ },
+ "src/pinedaview/calendar_links.py": {
+  "D101": 1,
+  "D103": 4,
+  "D205": 1,
+  "D209": 1,
+  "EM101": 2,
+  "EM102": 2,
+  "PLR2004": 1,
+  "TRY003": 4
+ },
+ "src/pinedaview/cameras.py": {
+  "ANN204": 1,
+  "ASYNC109": 2,
+  "D101": 2,
+  "D102": 5,
+  "D103": 1,
+  "D107": 1,
+  "D205": 2,
+  "D209": 3,
+  "EM102": 2,
+  "TC001": 1,
+  "TRY003": 2
+ },
+ "src/pinedaview/cards/duration.py": {
+  "D103": 1,
+  "EM102": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/cards/loader.py": {
+  "D103": 1,
+  "TC003": 1,
+  "TRY400": 2
+ },
+ "src/pinedaview/cards/manifest.py": {
+  "D101": 6,
+  "D102": 3,
+  "EM102": 2,
+  "TRY003": 2
+ },
+ "src/pinedaview/cards/needs.py": {
+  "D101": 2,
+  "D102": 2,
+  "D103": 1,
+  "PLR0911": 1,
+  "TC001": 3
+ },
+ "src/pinedaview/cards/providers.py": {
+  "D103": 1,
+  "EM102": 1,
+  "TC001": 1,
+  "TRY003": 1,
+  "TRY400": 1
+ },
+ "src/pinedaview/cards/registry.py": {
+  "D101": 1,
+  "D102": 6,
+  "D107": 1,
+  "D205": 2,
+  "D209": 2,
+  "TC001": 3,
+  "TC003": 1
+ },
+ "src/pinedaview/cli.py": {
+  "D103": 2,
+  "PLC0415": 2,
+  "T201": 5
+ },
+ "src/pinedaview/config.py": {
+  "D101": 2,
+  "D102": 1,
+  "D205": 9,
+  "D209": 10,
+  "S104": 1
+ },
+ "src/pinedaview/connect_page.py": {
+  "D103": 3,
+  "D205": 2,
+  "D209": 1
+ },
+ "src/pinedaview/connections.py": {
+  "D205": 1,
+  "TC001": 1,
+  "TRY400": 1
+ },
+ "src/pinedaview/content/__init__.py": {
+  "D205": 1,
+  "D209": 1
+ },
+ "src/pinedaview/content/daily.py": {
+  "D103": 2,
+  "DTZ011": 2,
+  "TC003": 1
+ },
+ "src/pinedaview/control.py": {
+  "BLE001": 1,
+  "D102": 1,
+  "D107": 1,
+  "D205": 3,
+  "D209": 3,
+  "EM101": 3,
+  "EM102": 2,
+  "TC001": 1,
+  "TRY003": 5,
+  "TRY300": 1,
+  "TRY400": 1
+ },
+ "src/pinedaview/games.py": {
+  "D101": 2,
+  "D102": 7,
+  "D103": 1,
+  "D107": 1,
+  "D205": 4,
+  "D209": 4,
+  "D210": 1,
+  "EM101": 1,
+  "PLR2004": 1,
+  "TC001": 1,
+  "TC003": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/glance.py": {
+  "ANN401": 19,
+  "D101": 2,
+  "D102": 2,
+  "D103": 6,
+  "D107": 1,
+  "D205": 3,
+  "D209": 2,
+  "FURB162": 1,
+  "PLR0911": 1,
+  "PLR0913": 2,
+  "PLR0917": 1,
+  "PLR2004": 10,
+  "TC001": 5,
+  "TC003": 1
+ },
+ "src/pinedaview/google_oauth.py": {
+  "D101": 1,
+  "D102": 5,
+  "D103": 4,
+  "D107": 1,
+  "D205": 3,
+  "D209": 4,
+  "EM102": 6,
+  "PLR0913": 1,
+  "S105": 1,
+  "TRY003": 6,
+  "TRY300": 1
+ },
+ "src/pinedaview/household.py": {
+  "ANN401": 1,
+  "D101": 1,
+  "D102": 1,
+  "D103": 1,
+  "D205": 3,
+  "D209": 2,
+  "TC001": 1,
+  "TRY400": 1
+ },
+ "src/pinedaview/image_proxy.py": {
+  "D101": 1,
+  "D107": 1,
+  "D205": 4,
+  "D209": 4,
+  "EM101": 1,
+  "EM102": 8,
+  "PLR2004": 1,
+  "TRY003": 9
+ },
+ "src/pinedaview/logging_config.py": {
+  "D101": 1,
+  "D102": 3,
+  "D103": 1,
+  "D205": 1,
+  "D209": 1,
+  "PERF403": 1,
+  "PLR2004": 3
+ },
+ "src/pinedaview/mcp_server.py": {
+  "ANN401": 6,
+  "D101": 16,
+  "D102": 2,
+  "D103": 1,
+  "D107": 3,
+  "D205": 18,
+  "D209": 19,
+  "EM101": 13,
+  "FBT001": 3,
+  "FBT002": 2,
+  "N806": 1,
+  "N818": 1,
+  "PLC0415": 1,
+  "PLR0915": 1,
+  "PLR2004": 3,
+  "S101": 1,
+  "S311": 1
+ },
+ "src/pinedaview/media_control.py": {
+  "ANN204": 1,
+  "ANN401": 2,
+  "D101": 1,
+  "D107": 2,
+  "D205": 1,
+  "D209": 1,
+  "EM101": 4,
+  "FBT001": 1
+ },
+ "src/pinedaview/mqtt.py": {
+  "ANN401": 7,
+  "D101": 1,
+  "D102": 2,
+  "D107": 1,
+  "D205": 2,
+  "D209": 2,
+  "FBT001": 1,
+  "FBT003": 4,
+  "PLR2004": 1,
+  "TC001": 2,
+  "TC003": 1
+ },
+ "src/pinedaview/music_videos.py": {
+  "ANN204": 1,
+  "ANN401": 4,
+  "ASYNC109": 1,
+  "ASYNC240": 5,
+  "D101": 3,
+  "D102": 19,
+  "D103": 4,
+  "D107": 5,
+  "D205": 27,
+  "D209": 26,
+  "D210": 3,
+  "EM101": 1,
+  "EM102": 7,
+  "FBT001": 4,
+  "FBT002": 1,
+  "FBT003": 4,
+  "PLR0911": 1,
+  "PLR0913": 3,
+  "PLR0917": 2,
+  "PLR2004": 7,
+  "S101": 2,
+  "SLF001": 5,
+  "TC001": 4,
+  "TC003": 2,
+  "TRY003": 8
+ },
+ "src/pinedaview/now_showing.py": {
+  "D101": 5,
+  "D102": 4,
+  "D107": 1,
+  "D205": 3,
+  "D209": 3
+ },
+ "src/pinedaview/observability.py": {
+  "BLE001": 1,
+  "D103": 1,
+  "D205": 1
+ },
+ "src/pinedaview/pad_sleep.py": {
+  "D102": 2,
+  "D103": 3,
+  "D107": 1,
+  "D205": 2,
+  "D209": 2,
+  "FURB167": 2,
+  "S310": 1,
+  "S607": 1
+ },
+ "src/pinedaview/pairing.py": {
+  "A002": 1,
+  "ANN401": 1,
+  "D101": 2,
+  "D102": 12,
+  "D103": 7,
+  "D107": 1,
+  "D205": 7,
+  "D209": 6,
+  "FBT001": 2,
+  "FBT002": 2,
+  "PLC0415": 1,
+  "S104": 1,
+  "TC002": 5,
+  "TC003": 1
+ },
+ "src/pinedaview/photos.py": {
+  "BLE001": 1,
+  "D101": 4,
+  "D102": 10,
+  "D107": 3,
+  "D205": 17,
+  "D209": 17,
+  "DTZ007": 1,
+  "EM101": 3,
+  "EM102": 1,
+  "ISC004": 1,
+  "PLC0415": 2,
+  "PLR2004": 2,
+  "S607": 1,
+  "TC006": 2,
+  "TRY003": 4
+ },
+ "src/pinedaview/providers/__init__.py": {
+  "D205": 1,
+  "D209": 1
+ },
+ "src/pinedaview/providers/air_quality.py": {
+  "D101": 1,
+  "D102": 1,
+  "D205": 1,
+  "D209": 1,
+  "EM101": 1,
+  "TC001": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/providers/alerts.py": {
+  "D101": 1,
+  "D102": 1,
+  "EM101": 1,
+  "TC001": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/providers/base.py": {
+  "ANN401": 5,
+  "D102": 7,
+  "D107": 2,
+  "D205": 2,
+  "D209": 1,
+  "EM102": 5,
+  "S310": 2,
+  "TC001": 4,
+  "TRY003": 5
+ },
+ "src/pinedaview/providers/calendar.py": {
+  "ANN401": 2,
+  "D101": 1,
+  "D102": 1,
+  "D205": 4,
+  "D209": 4,
+  "EM101": 2,
+  "EM102": 2,
+  "PERF401": 1,
+  "PLR0913": 1,
+  "PT018": 2,
+  "S101": 2,
+  "TC001": 1,
+  "TRY003": 4
+ },
+ "src/pinedaview/providers/commute.py": {
+  "D101": 1,
+  "D102": 1,
+  "D205": 1,
+  "D209": 1,
+  "EM101": 1,
+  "TC001": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/providers/daily.py": {
+  "D101": 1,
+  "D102": 1,
+  "D107": 1,
+  "D205": 1,
+  "D209": 1,
+  "DTZ011": 1,
+  "TC001": 1
+ },
+ "src/pinedaview/providers/home_cams.py": {
+  "D101": 1,
+  "D102": 1,
+  "D205": 2,
+  "D209": 1,
+  "TC001": 1,
+  "TC003": 2
+ },
+ "src/pinedaview/providers/indoor_climate.py": {
+  "ANN401": 2,
+  "D101": 1,
+  "D102": 1,
+  "D205": 1,
+  "EM101": 3,
+  "TC001": 1,
+  "TRY003": 3
+ },
+ "src/pinedaview/providers/moon.py": {
+  "D101": 1,
+  "D102": 1,
+  "D103": 1,
+  "D205": 1,
+  "D209": 1,
+  "TC001": 1
+ },
+ "src/pinedaview/providers/news.py": {
+  "ANN401": 1,
+  "D101": 4,
+  "D102": 6,
+  "D103": 1,
+  "D107": 2,
+  "D205": 10,
+  "D209": 9,
+  "EM101": 2,
+  "EM102": 1,
+  "FBT001": 1,
+  "FURB162": 1,
+  "PERF401": 1,
+  "PLR0913": 1,
+  "PLR2004": 4,
+  "PLW2901": 1,
+  "S314": 1,
+  "S324": 1,
+  "TC001": 1,
+  "TRY003": 3
+ },
+ "src/pinedaview/providers/on_this_day.py": {
+  "D101": 1,
+  "D102": 1,
+  "D205": 1,
+  "TC001": 1
+ },
+ "src/pinedaview/providers/radar.py": {
+  "ANN401": 1,
+  "D101": 1,
+  "D102": 1,
+  "D205": 2,
+  "D209": 2,
+  "EM101": 3,
+  "FURB162": 1,
+  "PLR2004": 3,
+  "TC001": 1,
+  "TRY003": 3
+ },
+ "src/pinedaview/providers/scheduler.py": {
+  "D102": 2,
+  "D107": 1,
+  "D205": 5,
+  "D209": 5,
+  "PLR0913": 1,
+  "S311": 1,
+  "TC001": 4,
+  "TC002": 1
+ },
+ "src/pinedaview/providers/traffic_cams.py": {
+  "D101": 2,
+  "D102": 6,
+  "D103": 1,
+  "D107": 2,
+  "D205": 7,
+  "D209": 6,
+  "D210": 1,
+  "EM101": 1,
+  "PLC0415": 1,
+  "PLR2004": 6,
+  "TC001": 1,
+  "TRY003": 1
+ },
+ "src/pinedaview/providers/traffic_map.py": {
+  "D103": 2,
+  "D205": 5,
+  "D209": 5,
+  "D210": 1,
+  "DTZ007": 1,
+  "PERF402": 1,
+  "PLR0913": 1,
+  "PLR0917": 1,
+  "PLR2004": 28,
+  "PLW2901": 2,
+  "TC001": 1,
+  "TC003": 1
+ },
+ "src/pinedaview/providers/weather.py": {
+  "ANN401": 10,
+  "D101": 1,
+  "D102": 1,
+  "D107": 1,
+  "D205": 3,
+  "D209": 3,
+  "DTZ005": 1,
+  "DTZ007": 3,
+  "DTZ011": 3,
+  "EM101": 2,
+  "EM102": 1,
+  "PLR2004": 17,
+  "TC001": 1,
+  "TRY003": 3
+ },
+ "src/pinedaview/recipes.py": {
+  "D101": 6
+ },
+ "src/pinedaview/runtime.py": {
+  "D101": 1,
+  "D102": 3,
+  "D103": 1,
+  "D105": 1,
+  "D205": 3,
+  "D209": 3,
+  "FBT001": 1,
+  "TC001": 1,
+  "TC003": 1,
+  "TRY400": 1
+ },
+ "src/pinedaview/secrets.py": {
+  "D101": 1,
+  "D102": 5,
+  "D107": 1,
+  "TC003": 1,
+  "TRY400": 2
+ },
+ "src/pinedaview/service.py": {
+  "D103": 1,
+  "D205": 2,
+  "D209": 2,
+  "TC001": 1
+ },
+ "src/pinedaview/standby.py": {
+  "D101": 1,
+  "D102": 1,
+  "D103": 1,
+  "D107": 1,
+  "PLR2004": 1,
+  "TC003": 2
+ },
+ "src/pinedaview/state.py": {
+  "D101": 1,
+  "D102": 1,
+  "D103": 2,
+  "D107": 1,
+  "D205": 1,
+  "D209": 1,
+  "TC001": 1
+ },
+ "src/pinedaview/stores.py": {
+  "ANN401": 1,
+  "D101": 1,
+  "D102": 8,
+  "D107": 2,
+  "D205": 1,
+  "D209": 1
+ },
+ "src/pinedaview/sun.py": {
+  "D102": 1,
+  "D103": 1,
+  "D107": 1,
+  "D205": 3,
+  "D209": 2,
+  "PLR2004": 5,
+  "TC001": 3
+ },
+ "src/pinedaview/system.py": {
+  "D101": 1,
+  "D103": 1
+ },
+ "src/pinedaview/takeover.py": {
+  "D101": 17,
+  "D102": 4,
+  "D107": 1,
+  "D205": 23,
+  "D209": 23,
+  "EM101": 1,
+  "EM102": 5,
+  "TC001": 1,
+  "TC003": 1,
+  "TRY003": 6
+ },
+ "src/pinedaview/themes.py": {
+  "BLE001": 2,
+  "D101": 1,
+  "D103": 7,
+  "D205": 2,
+  "D209": 2,
+  "PLR0913": 1,
+  "PLR2004": 1,
+  "PLW0603": 1
+ },
+ "src/pinedaview/timers.py": {
+  "D101": 3,
+  "D102": 4,
+  "D107": 1,
+  "D205": 1,
+  "D209": 1,
+  "TC001": 1,
+  "TC003": 2
+ },
+ "src/pinedaview/updates.py": {
+  "BLE001": 5,
+  "D101": 1,
+  "D103": 2,
+  "FBT001": 1,
+  "FBT002": 1,
+  "S607": 1,
+  "TC001": 1,
+  "TC003": 1,
+  "TRY400": 2
+ },
+ "src/pinedaview/video_mirror.py": {
+  "ANN401": 1,
+  "D101": 1,
+  "D102": 2,
+  "D103": 2,
+  "D107": 1,
+  "D205": 4,
+  "D209": 4,
+  "PLR2004": 1,
+  "S310": 1,
+  "S607": 1,
+  "TRY300": 1
+ },
+ "src/pinedaview/view.py": {
+  "ANN401": 1,
+  "D101": 5,
+  "D103": 1,
+  "D205": 5,
+  "D209": 5,
+  "PLR0913": 1,
+  "PLR1714": 1,
+  "TC001": 4
+ },
+ "src/pinedaview/voice_fallback.py": {
+  "D101": 3,
+  "D102": 3,
+  "D107": 2,
+  "DTZ005": 1,
+  "FBT001": 1,
+  "FBT002": 1,
+  "PLR0911": 1,
+  "PLR0912": 1,
+  "PLR2004": 3,
+  "TC001": 2
+ },
+ "src/pinedaview/wallpaper.py": {
+  "D101": 1,
+  "D102": 5,
+  "D107": 1,
+  "EM101": 2,
+  "TC003": 1,
+  "TRY003": 2
+ },
+ "src/pinedaview/webroot.py": {
+  "D103": 1
+ },
+ "tests/test_airplay_bridge.py": {
+  "FBT003": 25,
+  "PLC0415": 3
+ },
+ "tests/test_alarms.py": {
+  "PT018": 5,
+  "TC001": 1
+ },
+ "tests/test_alternate.py": {
+  "TC002": 1
+ },
+ "tests/test_api.py": {
+  "PLC0415": 1,
+  "TC001": 1,
+  "TC002": 1
+ },
+ "tests/test_api_cards.py": {
+  "PLC0415": 1,
+  "TC003": 1
+ },
+ "tests/test_caldav_client.py": {
+  "EM102": 1,
+  "S106": 3,
+  "TRY003": 1
+ },
+ "tests/test_calendar_api.py": {
+  "EM101": 1,
+  "TC002": 1,
+  "TC003": 1,
+  "TRY003": 1
+ },
+ "tests/test_calendar_provider.py": {
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_cameras.py": {
+  "PT018": 1,
+  "TC003": 1
+ },
+ "tests/test_cards.py": {
+  "TC003": 1
+ },
+ "tests/test_circle_mode.py": {
+  "PLC0415": 1,
+  "PT018": 6,
+  "TC002": 1,
+  "TC003": 1
+ },
+ "tests/test_cli.py": {
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_config.py": {
+  "TC003": 1
+ },
+ "tests/test_connect.py": {
+  "TC003": 2
+ },
+ "tests/test_content.py": {
+  "PLC0415": 2,
+  "PT018": 3,
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_control.py": {
+  "EM101": 3,
+  "PLC0415": 8,
+  "TC002": 1,
+  "TRY003": 2
+ },
+ "tests/test_custom_themes.py": {
+  "PT018": 1,
+  "TC002": 1
+ },
+ "tests/test_file_themes.py": {
+  "TC003": 1
+ },
+ "tests/test_frame_inset.py": {
+  "TC002": 1
+ },
+ "tests/test_games.py": {
+  "PT011": 1,
+  "PT018": 11,
+  "TC003": 2
+ },
+ "tests/test_glance.py": {
+  "FBT003": 6,
+  "PLC0415": 10,
+  "PT018": 6
+ },
+ "tests/test_google_oauth.py": {
+  "S106": 6
+ },
+ "tests/test_home_cams.py": {
+  "PT018": 5,
+  "TC001": 1,
+  "TC002": 1,
+  "TC003": 1
+ },
+ "tests/test_image_proxy.py": {
+  "PLC0415": 1,
+  "PT018": 1,
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_indoor_climate.py": {
+  "TC001": 1
+ },
+ "tests/test_layout_editing.py": {
+  "TC002": 1,
+  "TC003": 1
+ },
+ "tests/test_layout_grid.py": {
+  "PT018": 4,
+  "TC002": 1,
+  "TC003": 1
+ },
+ "tests/test_logging.py": {
+  "EM101": 1,
+  "FBT001": 1,
+  "PLC0415": 2,
+  "TRY301": 1
+ },
+ "tests/test_mcp.py": {
+  "PLC0415": 3,
+  "PT018": 6,
+  "S105": 1,
+  "S106": 1,
+  "TC003": 2
+ },
+ "tests/test_media_control.py": {
+  "EM101": 1,
+  "FBT001": 1,
+  "FBT002": 1,
+  "TC003": 2
+ },
+ "tests/test_music_videos.py": {
+  "ASYNC221": 2,
+  "ASYNC240": 1,
+  "EM101": 3,
+  "EM102": 1,
+  "FBT001": 5,
+  "FBT002": 5,
+  "PLC0415": 17,
+  "PT018": 27,
+  "S607": 2,
+  "TC003": 1,
+  "TRY003": 4
+ },
+ "tests/test_news.py": {
+  "PLC0415": 1,
+  "PT018": 8
+ },
+ "tests/test_night_clock.py": {
+  "PT018": 6,
+  "TC002": 1
+ },
+ "tests/test_now_showing.py": {
+  "PLC0415": 6,
+  "PT018": 2,
+  "S105": 2,
+  "TC001": 1,
+  "TC002": 1
+ },
+ "tests/test_pad_sleep.py": {
+  "TC003": 1
+ },
+ "tests/test_pairing.py": {
+  "PLC0415": 3,
+  "PT018": 8,
+  "TC003": 2
+ },
+ "tests/test_phase08.py": {
+  "FBT001": 4,
+  "PLC0415": 12,
+  "PT018": 7,
+  "TC003": 1
+ },
+ "tests/test_phase09.py": {
+  "PLC0415": 1,
+  "TC001": 1,
+  "TC003": 2
+ },
+ "tests/test_phase10.py": {
+  "EM101": 1,
+  "PLC0415": 1,
+  "TC002": 1,
+  "TC003": 2,
+  "TRY003": 1
+ },
+ "tests/test_photo_uploads.py": {
+  "PLC0415": 1,
+  "TC003": 2
+ },
+ "tests/test_provider_context.py": {
+  "TC003": 1
+ },
+ "tests/test_providers.py": {
+  "DTZ001": 5,
+  "PLC0415": 5,
+  "PT018": 5,
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_recipes.py": {
+  "PT018": 2,
+  "TC001": 1
+ },
+ "tests/test_registry.py": {
+  "PT018": 7,
+  "TC003": 1
+ },
+ "tests/test_scheduler.py": {
+  "EM101": 1,
+  "PLC0415": 3,
+  "PT018": 1,
+  "TRY003": 1
+ },
+ "tests/test_secrets_photos.py": {
+  "PLC0415": 5,
+  "PT018": 2,
+  "S607": 1
+ },
+ "tests/test_service.py": {
+  "TC002": 1
+ },
+ "tests/test_settings_prefs.py": {
+  "PT018": 10,
+  "TC001": 1,
+  "TC002": 1
+ },
+ "tests/test_smoke.py": {
+  "PT018": 1
+ },
+ "tests/test_standby.py": {
+  "PLC0415": 1,
+  "PT018": 1,
+  "TC001": 1,
+  "TC003": 1
+ },
+ "tests/test_state.py": {
+  "DTZ001": 4
+ },
+ "tests/test_stores.py": {
+  "PT018": 2
+ },
+ "tests/test_sun.py": {
+  "PLC0415": 3
+ },
+ "tests/test_system.py": {
+  "PT018": 3,
+  "TC001": 1,
+  "TC002": 1,
+  "TC003": 1
+ },
+ "tests/test_takeover.py": {
+  "PT018": 8,
+  "TC001": 1,
+  "TC002": 1
+ },
+ "tests/test_traffic_cams.py": {
+  "EM101": 2,
+  "PLC0415": 1,
+  "PLR0913": 1,
+  "PLR0917": 1,
+  "PT018": 4,
+  "TC001": 1,
+  "TRY003": 1
+ },
+ "tests/test_traffic_map.py": {
+  "PLR0913": 1,
+  "PLR0917": 1,
+  "TC001": 1
+ },
+ "tests/test_updates.py": {
+  "PT006": 1,
+  "TC001": 1
+ },
+ "tests/test_video_mirror.py": {
+  "FBT001": 2,
+  "FBT002": 1,
+  "PT006": 1,
+  "PT018": 4,
+  "TC003": 1
+ },
+ "tests/test_voice_fallback.py": {
+  "DTZ005": 1,
+  "PT018": 10
+ },
+ "tests/test_voice_training.py": {
+  "FBT001": 1,
+  "FBT002": 1,
+  "PT018": 1,
+  "TC002": 1
+ },
+ "tests/test_wallpaper.py": {
+  "TC002": 1
+ }
+}

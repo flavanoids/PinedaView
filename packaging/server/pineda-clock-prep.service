@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0
+# Splits each new photo into the layers the clock's video moves apart (about
+# half a minute each), as soon as it's approved. See docs/CLOCK_VIDEO.md.
+[Unit]
+Description=PinedaView clock video (prepares new photos)
+After=pineda-web.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/pineda-web/clock-render.env
+Environment=HF_HOME=/opt/pineda-clock-render/models/hf HF_HUB_OFFLINE=1
+ExecStart=/opt/pineda-clock-render/venv/bin/python /opt/pineda-clock-render/app/prep.py ${PHOTOS} /opt/pineda-clock-render/layers --lama /opt/pineda-clock-render/models/big-lama.pt --faces /opt/pineda-clock-render/models/face_detection_yunet_2023mar.onnx --threads ${THREADS} --watch 30
+Restart=always
+RestartSec=60
+Nice=15
+CPUWeight=10
+IOSchedulingClass=idle
+MemoryMax=8G
+ProtectSystem=strict
+ReadWritePaths=/opt/pineda-clock-render/layers
+PrivateTmp=true
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/*
+  Marquee motion for the movie and TV cards: titles, scores and showtimes
+  flip into place one tile at a time like a split-flap board; the rest rises
+  in behind them. Each element sets its own start with --d. Transform and
+  opacity only, so the Pi keeps up; nothing moves under reduced motion.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .mq-flap {
+    transform-origin: 50% 50% -0.2em;
+    backface-visibility: hidden;
+    animation: mq-flap 420ms cubic-bezier(0.3, 1.4, 0.6, 1) var(--d, 0ms) both;
+  }
+  .mq-rise {
+    animation: mq-rise 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+  .mq-slide {
+    animation: mq-slide 800ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+}
+@keyframes mq-flap {
+  0% {
+    opacity: 0;
+    transform: perspective(600px) rotateX(-90deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes mq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--u, 1vh) * 0.8));
+  }
+}
+@keyframes mq-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-12%) rotate(-2deg);
+  }
+}

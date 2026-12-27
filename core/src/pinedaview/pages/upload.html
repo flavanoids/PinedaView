@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#000000" />
+<title>Add photos · PinedaView</title>
+<style data-inline="upload.css"></style>
+</head>
+<body>
+  <h1>Add photos to the display</h1>
+  <p class="sub">They appear in the photo frame within a few seconds.</p>
+
+  <label class="pick" id="pick">
+    Choose photos
+    <input type="file" multiple
+      accept="image/jpeg,image/png,image/webp,video/quicktime,video/mp4" />
+  </label>
+
+  <ul id="grid"></ul>
+  <p class="done" id="done" hidden></p>
+
+<script data-inline="upload.js"></script>
+</body>
+</html>
