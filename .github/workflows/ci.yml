@@ -109,7 +109,9 @@ jobs:
       - name: pnpm audit (high+)
         run: pnpm audit --audit-level high
       - name: pip-audit
-        run: uvx pip-audit --strict -r <(uv export --project core --no-hashes --no-dev --no-emit-project)
+        # GHSA-rr9w-vmjp-9cg9: Pillow ImageMath, which nothing here uses. No fixed
+        # release yet; drop the ignore when there is one.
+        run: uvx pip-audit --strict --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r <(uv export --project core --no-hashes --no-dev --no-emit-project)
 
   package:
     runs-on: ubuntu-latest

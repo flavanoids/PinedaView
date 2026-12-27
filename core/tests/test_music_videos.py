@@ -6,9 +6,8 @@ from __future__ import annotations
 import asyncio
 import json
 import time
-from collections import namedtuple
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import pytest
 
@@ -30,7 +29,11 @@ from pinedaview.music_videos import (
 )
 from pinedaview.stores import StoreRegistry
 
-_Usage = namedtuple("_Usage", "total used free")
+
+class _Usage(NamedTuple):
+    total: int
+    used: int
+    free: int
 
 
 @pytest.fixture(autouse=True)

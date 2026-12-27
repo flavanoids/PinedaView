@@ -5136,7 +5136,7 @@ export interface components {
             current_commit: string;
             /**
              * Current Version
-             * @default 1.0.1
+             * @default 1.1.0
              */
             current_version: string;
             /** Error Code */
